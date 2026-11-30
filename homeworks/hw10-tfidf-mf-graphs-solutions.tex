@@ -1,0 +1,538 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{amsmath,amssymb,enumitem,booktabs}
+\setlist{itemsep=2pt,topsep=3pt}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small DS701 Fall 2026}\fancyhead[R]{\small Homework 10}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\usepackage[breakable]{tcolorbox}
+% --- answer-space macros (problems PDF only; no-ops in the solutions PDF) ---
+% \answerspace{2in}  vertical room for handwritten work, sized from the solution
+% \blank             a short fill-in rule; \blank[1.5in] for a wider one
+% \answerpage        start the next problem on a fresh page (Gradescope page matching)
+\newcommand{\answerspace}[1]{\par\vspace*{#1}}  % \vspace* so room is not dropped at a page break
+\newcommand{\blank}[1][1.2in]{\rule{#1}{0.4pt}}
+\newcommand{\answerpage}{\clearpage}
+\newtcolorbox{solutionbox}{breakable,colback=blue!4,colframe=blue!45!black,title=Solution,fonttitle=\bfseries,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={DS701 Homework 10: TF-IDF{,} Matrix Factorization{,} and Graph Basics},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{DS701 Homework 10: TF-IDF, Matrix Factorization, and Graph
+Basics}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Released Mon Nov 16 · due Mon Nov 23, 11:59 pm on Gradescope}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+
+\begin{center}\LARGE\bfseries\color{blue!45!black} SOLUTIONS\end{center}
+\renewcommand{\answerspace}[1]{}
+\renewcommand{\answerpage}{\par\vspace{6pt}}
+
+\subsection{Problem 1: Reading a TF-IDF
+table}\label{problem-1-reading-a-tf-idf-table}
+
+\emph{Practices: what a TF-IDF weight says, why common words vanish, one
+cosine similarity, and what a dense embedding adds (L18).}
+
+A corpus holds \(N = 8\) customer reviews of a phone, lower-cased and
+tokenized on spaces. The table shows, for two of the reviews and four
+vocabulary words, the term count \(\text{tf}(t,d)\), the document
+frequency \(\text{df}(t)\) (how many of the 8 reviews contain the word),
+the resulting \(\text{idf}(t) = \log_2\frac{N}{\text{df}(t)}\) (base 2,
+so the values are whole numbers), and the TF-IDF weight
+\(\text{tf}\times\text{idf}\).
+
+\begin{center}
+\begin{tabular}{@{}l cccc@{}}\toprule
+ & \texttt{battery} & \texttt{screen} & \texttt{the} & \texttt{refund}\\ \midrule
+tf in review 1 & 2 & 3 & 5 & 0\\
+tf in review 2 & 0 & 4 & 4 & 1\\ \midrule
+df (out of $N=8$) & 2 & 4 & 8 & 1\\
+idf $=\log_2(8/\text{df})$ & 2 & 1 & 0 & 3\\ \midrule
+TF-IDF, review 1 & 4 & 3 & 0 & 0\\
+TF-IDF, review 2 & 0 & 4 & 0 & 3\\
+\bottomrule\end{tabular}\end{center}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  \textbf{Read the table.} (i) \texttt{the} is the most frequent word in
+  both reviews, yet its TF-IDF weight is 0 in both. Say in one sentence
+  why, and why that is the intended behaviour. (ii) In review 2,
+  \texttt{refund} appears only \emph{once} yet earns a weight of 3,
+  nearly as much as \texttt{screen} gets from four occurrences ---
+  explain in a sentence what a large TF-IDF weight means (``frequent
+  here, rare across the corpus''). (iii) A third review says ``cracked
+  display'' and never uses the word \texttt{screen}. Would a TF-IDF
+  search for the query \texttt{screen} find it? What would a dense word
+  embedding (Word2Vec, GloVe) let the system see that the sparse vector
+  cannot? One or two sentences.
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{One cosine.} Using the two TF-IDF rows as 4-vectors, compute
+  the cosine similarity between review 1 and review 2 (one line of work;
+  a fraction is fine). Then, \emph{without computing it}, say whether
+  the cosine of the \textbf{raw count} rows would come out higher or
+  lower, and which word is responsible.
+\end{enumerate}
+
+\begin{solutionbox}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumii{(\roman{enumii})}
+  \tightlist
+  \item
+    \texttt{the} occurs in all 8 reviews, so \(\text{df}=N\) and
+    \(\text{idf}=\log_2 1 = 0\); whatever its count,
+    \(\text{tf}\times 0 = 0\). That is the point: a word in \emph{every}
+    document says nothing about \emph{which} document you are reading,
+    and TF-IDF removes it automatically, with no stop-word list. (ii)
+    TF-IDF is \(\text{tf}\times\text{idf}\): \texttt{refund} has tf
+    \(=1\) but is in only one of the 8 reviews, so its idf is
+    \(\log_2 8 = 3\) --- the largest in the table. A large weight means
+    the word is \emph{distinctive} for this document: present here, rare
+    elsewhere, hence a good handle for retrieving this review and not
+    the others. (\texttt{screen} edges it out, \(4\times 1 = 4\), but
+    needs four occurrences to do so, because half the reviews mention it
+    and its idf is only 1.) (iii) No: in a bag of words \texttt{display}
+    and \texttt{screen} are two unrelated columns, and the query
+    \texttt{screen} has zero overlap with a review that uses
+    \texttt{display}. A dense embedding places words with similar
+    meaning (similar contexts) at a small angle, so \texttt{display} and
+    \texttt{screen} have a high cosine and the search can match on
+    meaning rather than on exact spelling.
+  \end{enumerate}
+\end{enumerate}
+
+\emph{Grading:} (i) needs ``df \(= N\) so idf \(= 0\)'' and a reason it
+is desirable; (ii) needs both halves --- frequent here \emph{and} rare
+across the corpus; (iii) any statement that BoW treats synonyms as
+unrelated and embeddings encode similarity of meaning earns full credit.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \(v_1 = (4,3,0,0)\), \(v_2 = (0,4,0,3)\).
+  \(v_1\cdot v_2 = 3\cdot 4 = 12\); \(\|v_1\| = \sqrt{16+9} = 5\),
+  \(\|v_2\| = \sqrt{16+9} = 5\); \(\cos = 12/25 = \mathbf{0.48}\). The
+  raw-count cosine is \textbf{higher}: the counts share \texttt{the}
+  (\(5\times 4 = 20\) of a dot product of 32) and the two reviews look
+  alike mainly because both use ``the''. (For the record:
+  \(32/(\sqrt{38}\,\sqrt{33}) \approx 0.904\).) TF-IDF zeroes that word,
+  and what remains is a modest overlap on \texttt{screen} only.
+\end{enumerate}
+
+\emph{Grading:} full credit for \(12/25\) with the dot product and norms
+shown; a norm slip with the right method earns most of the credit. The
+direction needs the word \texttt{the} as the reason.
+
+\end{solutionbox}
+
+\answerpage
+
+\subsection{Problem 2: A ratings matrix and a matrix-factorization
+model}\label{problem-2-a-ratings-matrix-and-a-matrix-factorization-model}
+
+\emph{Practices: which entries the MF objective sums over, reading a
+held-out RMSE table, one factor dot product, and cold start (L19).}
+
+Four users have rated some of four films on a 1--5 scale; a dash means
+\emph{no rating} (left). A rank-\(k\) matrix-factorization model
+predicts \(\hat r_{ui} = u_u^T v_i\) and is fit by minimising
+\(\sum (r_{ui} - u_u^Tv_i)^2 + \lambda(\|U\|^2 + \|V\|^2)\); it was
+trained for several \(k\) with the ratings split into a training and a
+held-out set, with the RMSEs on the right.
+
+\begin{center}
+\begin{minipage}[c]{0.42\textwidth}\centering
+\begin{tabular}{@{}l cccc@{}}\toprule
+ & $F_1$ & $F_2$ & $F_3$ & $F_4$\\ \midrule
+Ana & 5 & -- & 4 & --\\
+Ben & -- & 3 & -- & 2\\
+Cal & 4 & 1 & -- & --\\
+Dee & -- & -- & 5 & 3\\
+\bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}\centering
+\begin{tabular}{@{}l cccc@{}}\toprule
+$k$ & 1 & 2 & 4 & 8\\ \midrule
+training RMSE & 0.95 & 0.80 & 0.62 & 0.35\\
+held-out RMSE & 0.98 & 0.86 & 0.84 & 0.97\\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  \textbf{Read the output.} (i) How many terms does the squared-error
+  sum in the objective have for \emph{this} matrix, and which entries
+  are they? Why can the sum not run over all 16 entries --- and what
+  does that have to do with why plain SVD cannot be applied to \(R\)
+  directly? (ii) From the RMSE table, which \(k\) would you choose, and
+  what is the pattern at \(k=8\) called? One sentence each.
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{One prediction, and a new user.} The fitted \(k=2\) factors
+  include \(u_{\text{Ben}} = (0.8,\ 1.2)\) and
+  \(v_{F_3} = (2.5,\ 1.0)\). (i) What rating does the model predict for
+  Ben on \(F_3\) (one multiply-add)? (ii) A new user, Eve, signs up and
+  has rated nothing. What does the fitted objective make her factor
+  \(u_{\text{Eve}}\), what does the model then predict for her on every
+  film, and what is this problem called? Name one way the lecture
+  suggested getting around it.
+\end{enumerate}
+
+\begin{solutionbox}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumii{(\roman{enumii})}
+  \tightlist
+  \item
+    \textbf{Eight} terms, one per \emph{observed} rating: (Ana,\(F_1\)),
+    (Ana,\(F_3\)), (Ben,\(F_2\)), (Ben,\(F_4\)), (Cal,\(F_1\)),
+    (Cal,\(F_2\)), (Dee,\(F_3\)), (Dee,\(F_4\)). The eight dashes are
+    not zeros or unknown targets to fit --- they are exactly the entries
+    the model is for predicting, so there is no \(r_{ui}\) to put in a
+    squared error. That is also why SVD does not apply directly: an SVD
+    needs \emph{every} entry of the matrix filled in, and filling the
+    dashes with 0 (or anything) would fit the model to made-up ratings.
+    The MF objective restricts the sum to the known set \(S\) instead.
+    (ii) Choose \textbf{\(k = 4\)}: the lowest held-out RMSE (0.84). At
+    \(k=8\) the training RMSE keeps falling (0.35) while held-out RMSE
+    rises to 0.97 --- \textbf{overfitting}: eight latent dimensions can
+    memorise the training ratings but no longer generalise.
+  \end{enumerate}
+\end{enumerate}
+
+\emph{Grading:} (i) needs the count 8 (or an explicit list) and the
+reason ``only observed entries''; the SVD sentence needs ``SVD needs a
+complete matrix''. (ii) \(k=4\) with the held-out column as the reason;
+``overfitting'' (or ``the train/held-out gap opens'').
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumii{(\roman{enumii})}
+  \tightlist
+  \item
+    \(\hat r = u_{\text{Ben}}^T v_{F_3} = 0.8\times 2.5 + 1.2\times 1.0 = 2.0 + 1.2
+    = \mathbf{3.2}\). (ii) With no observed ratings the only term of the
+    objective that involves Eve's factor is the penalty
+    \(\lambda\|u_{\text{Eve}}\|^2\), minimised at
+    \(u_{\text{Eve}} = \mathbf{0}\). Then
+    \(\hat r_{\text{Eve},i} = 0^T v_i = 0\) for every film --- or, if
+    the model carries biases \(\mu + \alpha_u + \beta_i\), the
+    impersonal baseline \(\mu + \beta_i\), the same ranking for every
+    new user. The model has nothing personal to say: this is the
+    \textbf{cold-start} problem. Workarounds from the lecture: ask for a
+    few ratings at sign-up (onboarding), use content features of users
+    or items, or a hybrid that blends a content-based or popularity
+    prior with the collaborative model until ratings arrive.
+  \end{enumerate}
+\end{enumerate}
+
+\emph{Grading:} (i) 3.2 with the two products shown. (ii) needs
+\(u = 0\) (or ``only the penalty term is left''), the consequence
+(constant / baseline prediction, nothing personal), the name, and one
+mitigation.
+
+\end{solutionbox}
+
+\answerpage
+
+\subsection{Problem 3: Graph basics from an edge
+list}\label{problem-3-graph-basics-from-an-edge-list}
+
+\emph{Practices: degree, the handshake count, density, one row of the
+adjacency matrix, connectivity, and what an entry of \(A^2\) counts
+(L20).}
+
+Five buildings on a campus are joined by fibre links. As an undirected
+graph on nodes \(\{1,2,3,4,5\}\) the edge set is
+
+\[
+E = \{(1,2),\ (1,3),\ (2,3),\ (3,4),\ (4,5)\}.
+\]
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  \textbf{Small numbers.} Sketch the graph. Give the degree of every
+  node, check that the degrees sum to \(2|E|\), compute the density
+  \(|E|/\binom{5}{2}\), and write \textbf{row 3} of the adjacency matrix
+  \(A\) (columns in order \(1,\dots,5\)).
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{Reading, not multiplying.} (i) Is the graph connected? Name
+  one edge whose removal would disconnect it. (ii) Without multiplying
+  any matrices: what does the entry \((A^2)_{ij}\) count? Use that to
+  read off \((A^2)_{1,5}\) and \((A^2)_{1,4}\) from your sketch (name
+  the walk if there is one), and say what \((A^2)_{3,3}\) must equal and
+  why.
+\end{enumerate}
+
+\begin{solutionbox}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  A triangle \(1\)--\(2\)--\(3\) with a tail \(3\)--\(4\)--\(5\) hanging
+  off node 3. \(\deg = (2, 2, 3, 2, 1)\);
+  \(\sum_i\deg(i) = 10 = 2\cdot 5 = 2|E|\) --- each edge is counted once
+  at each of its two ends. Density
+  \(= 5/\binom52 = 5/10 = \mathbf{0.5}\): half of the possible pairs are
+  linked. Row 3 of \(A\) marks node 3's neighbours \(\{1,2,4\}\):
+  \((1,\ 1,\ 0,\ 1,\ 0)\) --- its sum is \(\deg(3) = 3\). For reference,
+  \[
+  A = \begin{bmatrix}
+  0&1&1&0&0\\ 1&0&1&0&0\\ 1&1&0&1&0\\ 0&0&1&0&1\\ 0&0&0&1&0
+  \end{bmatrix}.
+  \]
+\end{enumerate}
+
+\emph{Grading:} all five degrees, the handshake check, \(0.5\), and the
+row; a student who writes the whole matrix and reads off row 3 is fine.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumii{(\roman{enumii})}
+  \tightlist
+  \item
+    \textbf{Yes}, connected: from any node you can reach any other (e.g.
+    \(5\to4\to3\to1\)). Removing \((3,4)\) leaves \(\{1,2,3\}\) and
+    \(\{4,5\}\) as two components; removing \((4,5)\) isolates node 5
+    --- either is a \emph{bridge}. (Removing a triangle edge, say
+    \((1,2)\), does \textbf{not} disconnect anything: \(1\to3\to2\)
+    remains.) (ii) \((A^2)_{ij} = \sum_k A_{ik}A_{kj}\) counts the
+    \textbf{walks of length 2} from \(i\) to \(j\), one for each common
+    neighbour \(k\) of \(i\) and \(j\). \((A^2)_{1,5} = \mathbf{0}\):
+    node 1's neighbours are \(\{2,3\}\), node 5's only neighbour is 4,
+    no common neighbour, no two-step walk. \((A^2)_{1,4} = \mathbf{1}\):
+    the single walk \(1\to3\to4\) (node 3 is the only common neighbour).
+    \((A^2)_{3,3} = \mathbf{3} = \deg(3)\): a length-2 walk from a node
+    back to itself goes out along an edge and straight back, one per
+    neighbour --- \(3\to1\to3\), \(3\to2\to3\), \(3\to4\to3\). In
+    general \((A^2)_{ii} = \deg(i)\) for a 0/1 symmetric \(A\).
+  \end{enumerate}
+\end{enumerate}
+
+\emph{Grading:} (i) ``yes'' plus a bridge; naming \((1,2)\) as a
+disconnecting edge is the common mistake. (ii) full credit for ``common
+neighbours / length-2 walks'' and the three values with their reasons;
+the values alone, found by multiplying out \(A^2\), earn most of the
+credit but miss the point of the part.
+
+\end{solutionbox}
+
+
+
+
+\end{document}
